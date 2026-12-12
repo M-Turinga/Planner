@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<view xmlns="http://jmix.io/schema/flowui/view"
+      title="msg://labsTableDetailView.title"
+      focusComponent="form">
+    <data>
+        <instance id="labsTableDc" class="com.company.planner.entity.LabsTable">
+            <fetchPlan extends="_base">
+                <property name="user" fetchPlan="_base"/>
+                <property name="fields" fetchPlan="_base"/>
+                <property name="labWorks" fetchPlan="_base">
+                    <property name="fieldValues" fetchPlan="_base">
+                    <property name="field" fetchPlan="_base">
+                        <property name="labsTable" fetchPlan="_base"/>
+                    </property>
+                    </property>
+                </property>
+            </fetchPlan>
+            <loader id="labsTableDl"/>
+        </instance>
+    </data>
+    <facets>
+        <dataLoadCoordinator auto="true"/>
+    </facets>
+    <actions>
+        <action id="saveCloseAction" type="detail_saveClose"/>
+        <action id="closeAction" type="detail_close"/>
+    </actions>
+    <layout>
+        <formLayout id="form" dataContainer="labsTableDc">
+            <textField id="nameField" property="name"/>
+            <textArea id="descriptionField" property="description"/>
+        </formLayout>
+        <hbox width="100%">
+            <comboBox id="templateSelector" placeholder="Select template"
+                      clearButtonVisible="true"/>
+            <button id="applyTemplateButton" text="Apply template"/>
+        </hbox>
+        <h3 text="Fields"/>
+        <hbox width="100%">
+            <button id="addFieldButton" text="Add field"/>
+        </hbox>
+        <vbox id="fieldsContainer" width="100%" spacing="true"/>
+        <h3 text="Lab works"/>
+        <hbox width="100%">
+            <button id="addLabWorkButton" text="Add lab work"/>
+        </hbox>
+        <vbox id="labWorksContainer" width="100%" spacing="true"/>
+        <hbox id="detailActions">
+            <button id="saveAndCloseButton" action="saveCloseAction"/>
+            <button id="closeButton" action="closeAction"/>
+        </hbox>
+    </layout>
+</view>

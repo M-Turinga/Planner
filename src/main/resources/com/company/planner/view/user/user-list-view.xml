@@ -49,8 +49,8 @@
         </hbox>
         <dataGrid id="usersDataGrid"
                   width="100%"
-                  columnReorderingAllowed="true"
                   minHeight="20em"
+                  columnReorderingAllowed="true"
                   dataContainer="usersDc">
             <actions>
                 <action id="createAction" type="list_create"/>

@@ -3,6 +3,10 @@ package com.company.planner.security;
 import com.company.planner.entity.Task;
 import com.company.planner.entity.TaskCategory;
 import com.company.planner.entity.TaskSchedule;
+import com.company.planner.entity.LabWork;
+import com.company.planner.entity.LabsTable;
+import com.company.planner.entity.LabsTableField;
+import com.company.planner.entity.LabWorkFieldValue;
 import com.company.planner.entity.User;
 import io.jmix.security.model.EntityAttributePolicyAction;
 import io.jmix.security.model.EntityPolicyAction;
@@ -29,11 +33,28 @@ public interface UserRole {
     @EntityPolicy(entityClass = TaskSchedule.class, actions = EntityPolicyAction.ALL)
     void taskSchedule();
 
+    @EntityAttributePolicy(entityClass = LabsTable.class, attributes = "*", action = EntityAttributePolicyAction.MODIFY)
+    @EntityPolicy(entityClass = LabsTable.class, actions = EntityPolicyAction.ALL)
+    void labsTable();
+
+    @EntityAttributePolicy(entityClass = LabWork.class, attributes = "*", action = EntityAttributePolicyAction.MODIFY)
+    @EntityPolicy(entityClass = LabWork.class, actions = EntityPolicyAction.ALL)
+    void labWork();
+
+    @EntityAttributePolicy(entityClass = LabsTableField.class, attributes = "*", action = EntityAttributePolicyAction.MODIFY)
+    @EntityPolicy(entityClass = LabsTableField.class, actions = EntityPolicyAction.ALL)
+    void labsTableField();
+
+    @EntityAttributePolicy(entityClass = LabWorkFieldValue.class, attributes = "*", action = EntityAttributePolicyAction.MODIFY)
+    @EntityPolicy(entityClass = LabWorkFieldValue.class, actions = EntityPolicyAction.ALL)
+    void labWorkFieldValue();
+
+
     @EntityAttributePolicy(entityClass = User.class, attributes = "*", action = EntityAttributePolicyAction.MODIFY)
     @EntityPolicy(entityClass = User.class, actions = EntityPolicyAction.ALL)
     void user();
 
-    @MenuPolicy(menuIds = {"plan_Task.list", "plan_TaskCategory.list", "plan_DayPlan"})
-    @ViewPolicy(viewIds = {"plan_Task.list", "plan_TaskCategory.list", "plan_DayPlan", "plan_MainView", "plan_Task.detail", "plan_TaskCategory.detail"})
+    @MenuPolicy(menuIds = {"plan_Task.list", "plan_TaskCategory.list", "plan_DayPlan", "plan_Analytics", "plan_LabsTable.list", "plan_LabsTableTemplate.list"})
+    @ViewPolicy(viewIds = {"plan_Task.list", "plan_TaskLookup.list", "plan_TaskCategory.list", "plan_DayPlan", "plan_MainView", "plan_Task.detail", "plan_TaskCategory.detail", "plan_Analytics", "plan_LabsTable.list", "plan_LabsTable.detail", "plan_LabsTableTemplate.list", "plan_LabsTableTemplate.detail"})
     void screens();
 }

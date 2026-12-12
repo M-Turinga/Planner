@@ -6,9 +6,11 @@
         <item view="plan_Task.list" title="msg://com.company.planner.view.task/taskListView.title"/>
         <item view="plan_TaskCategory.list"
               title="msg://com.company.planner.view.taskcategory/taskCategoryListView.title"/>
-        <item view="plan_TaskSchedule.list"
-              title="msg://com.company.planner.view.taskschedule/taskScheduleListView.title"/>
         <item view="plan_DayPlan" title="msg://com.company.planner.view.dayplan/dayPlan.title"/>
+        <item view="plan_Analytics" title="msg://com.company.planner.view.analytics/analyticsView.title"/>
+        <item view="plan_LabsTable.list" title="msg://com.company.planner.view.labstable/labsTablesMonitor.title"/>
+        <item view="plan_LabsTableTemplate.list"
+              title="msg://com.company.planner.view.labstabletemplate/labsTableTemplateListView.title"/>
     </menu>
 
 </menu-config>

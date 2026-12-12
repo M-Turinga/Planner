@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<view xmlns="http://jmix.io/schema/flowui/view"
+      title="msg://taskLookupView.title"
+      focusComponent="tasksLookupDataGrid">
+    <data>
+        <collection id="tasksDc" class="com.company.planner.entity.Task">
+            <fetchPlan extends="_base">
+                <property name="category" fetchPlan="_base"/>
+            </fetchPlan>
+            <loader id="tasksDl">
+                <query><![CDATA[
+                    select e from plan_Task e order by e.name
+                ]]></query>
+            </loader>
+        </collection>
+    </data>
+    <facets>
+        <dataLoadCoordinator auto="true"/>
+    </facets>
+    <actions>
+        <action id="selectAction" type="lookup_select"/>
+        <action id="discardAction" type="lookup_discard"/>
+    </actions>
+    <layout>
+        <dataGrid id="tasksLookupDataGrid" width="100%"
+                  dataContainer="tasksDc" selectionMode="MULTI">
+            <columns>
+                <column property="name"/>
+                <column property="deadline"/>
+                <column property="category"/>
+                <column property="status"/>
+            </columns>
+        </dataGrid>
+        <hbox id="lookupActions">
+            <button id="selectButton" action="selectAction"/>
+            <button id="discardButton" action="discardAction"/>
+        </hbox>
+    </layout>
+</view>

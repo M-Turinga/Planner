@@ -1,16 +1,17 @@
 package com.company.planner.view.user;
 
 import com.company.planner.entity.User;
+import com.company.planner.security.UiMinimalRole;
+import com.company.planner.security.UserRowLevelRole;
 import com.company.planner.view.main.MainView;
 import com.vaadin.flow.component.combobox.ComboBox;
-import com.vaadin.flow.component.notification.Notification;
-import com.vaadin.flow.component.notification.NotificationVariant;
 import com.vaadin.flow.component.textfield.PasswordField;
 import com.vaadin.flow.router.Route;
 import io.jmix.core.EntityStates;
-import io.jmix.flowui.Notifications;
+import io.jmix.core.DataManager;
 import io.jmix.flowui.component.textfield.TypedTextField;
 import io.jmix.flowui.view.*;
+import io.jmix.securitydata.entity.RoleAssignmentEntity;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.crypto.password.PasswordEncoder;
 
@@ -35,12 +36,11 @@ public class UserDetailView extends StandardDetailView<User> {
     @ViewComponent
     private MessageBundle messageBundle;
     @Autowired
-    private Notifications notifications;
-
-    @Autowired
     private EntityStates entityStates;
     @Autowired
     private PasswordEncoder passwordEncoder;
+    @Autowired
+    private DataManager dataManager;
 
     private boolean newEntity;
 
@@ -83,12 +83,33 @@ public class UserDetailView extends StandardDetailView<User> {
     @Subscribe
     public void onAfterSave(final AfterSaveEvent event) {
         if (newEntity) {
-            notifications.create(messageBundle.getMessage("noAssignedRolesNotification"))
-                    .withThemeVariant(NotificationVariant.LUMO_WARNING)
-                    .withPosition(Notification.Position.TOP_END)
-                    .show();
-
+            assignDefaultRole();
             newEntity = false;
+        }
+    }
+
+    private void assignDefaultRole() {
+        assignRole(UiMinimalRole.CODE, "resource");
+        assignRole(UserRowLevelRole.CODE, "rowLevel");
+    }
+
+    private void assignRole(String roleCode, String roleType) {
+        boolean alreadyAssigned = !dataManager.load(RoleAssignmentEntity.class)
+                .query("select e from sec_RoleAssignmentEntity e " +
+                        "where e.username = :username and e.roleCode = :roleCode " +
+                        "and e.roleType = :roleType")
+                .parameter("username", getEditedEntity().getUsername())
+                .parameter("roleCode", roleCode)
+                .parameter("roleType", roleType)
+                .list()
+                .isEmpty();
+
+        if (!alreadyAssigned) {
+            RoleAssignmentEntity assignment = dataManager.create(RoleAssignmentEntity.class);
+            assignment.setUsername(getEditedEntity().getUsername());
+            assignment.setRoleCode(roleCode);
+            assignment.setRoleType(roleType);
+            dataManager.save(assignment);
         }
     }
 }

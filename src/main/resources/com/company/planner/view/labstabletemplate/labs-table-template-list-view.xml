@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<view xmlns="http://jmix.io/schema/flowui/view"
+      title="msg://labsTableTemplateListView.title">
+    <data>
+        <collection id="templatesDc" class="com.company.planner.entity.LabsTable">
+            <fetchPlan extends="_base">
+                <property name="fields" fetchPlan="_base"/>
+            </fetchPlan>
+            <loader id="templatesDl">
+                <query>
+                    <![CDATA[select e from plan_LabsTable e where e.template = true order by e.createdDate desc, e.name]]>
+                </query>
+            </loader>
+        </collection>
+    </data>
+    <facets>
+        <dataLoadCoordinator auto="true"/>
+    </facets>
+    <layout>
+        <hbox width="100%">
+            <button id="createTemplateButton" text="Create template"/>
+            <button id="deleteSelectedButton" text="Delete selected"/>
+        </hbox>
+        <vbox id="templatesContainer" width="100%" spacing="true"/>
+    </layout>
+</view>

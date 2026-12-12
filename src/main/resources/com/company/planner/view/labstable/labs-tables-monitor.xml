@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<view xmlns="http://jmix.io/schema/flowui/view"
+      title="msg://labsTablesMonitor.title">
+    <data>
+        <collection id="labsTablesDc" class="com.company.planner.entity.LabsTable">
+            <fetchPlan extends="_base">
+                <property name="user" fetchPlan="_base"/>
+                <property name="fields" fetchPlan="_base"/>
+                <property name="labWorks" fetchPlan="_base">
+                    <property name="fieldValues" fetchPlan="_base">
+                        <property name="field" fetchPlan="_base">
+                            <property name="labsTable" fetchPlan="_base"/>
+                        </property>
+                    </property>
+                </property>
+            </fetchPlan>
+            <loader id="labsTablesDl">
+                <query>
+                    <![CDATA[select e from plan_LabsTable e where e.template = false order by e.createdDate desc, e.name]]>
+                </query>
+            </loader>
+        </collection>
+    </data>
+    <facets>
+        <dataLoadCoordinator auto="true"/>
+    </facets>
+    <layout>
+        <hbox width="100%" alignItems="CENTER">
+            <textField id="subjectSearch" placeholder="Search by subject"
+                       clearButtonVisible="true"/>
+            <comboBox id="statusFilter" placeholder="Lab work status"
+                      clearButtonVisible="true"/>
+            <button id="createTableButton" text="Create table"/>
+            <button id="removeSelectedButton" text="Delete selected"/>
+        </hbox>
+        <vbox id="statisticsContainer" width="100%"/>
+        <vbox id="tablesContainer" width="100%" spacing="true"/>
+        <hbox width="100%" justifyContent="CENTER">
+            <button id="previousPageButton" text="Previous"/>
+            <span id="pageIndicator" text="1 / 1"/>
+            <button id="nextPageButton" text="Next"/>
+        </hbox>
+    </layout>
+</view>

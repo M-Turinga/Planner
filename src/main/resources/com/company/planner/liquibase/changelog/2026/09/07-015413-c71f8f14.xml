@@ -6,6 +6,9 @@
                       http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd"
         objectQuotingStrategy="QUOTE_ONLY_RESERVED_WORDS">
     <changeSet id="1" author="plan">
+        <preConditions onFail="MARK_RAN" onError="MARK_RAN">
+            <columnExists tableName="PLAN_TASK" columnName="USER_ID"/>
+        </preConditions>
         <dropColumn columnName="USER_ID" tableName="PLAN_TASK"/>
     </changeSet>
     <changeSet id="2" author="plan">

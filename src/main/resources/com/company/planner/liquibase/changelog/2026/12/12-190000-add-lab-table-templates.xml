@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+                      http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd"
+        objectQuotingStrategy="QUOTE_ONLY_RESERVED_WORDS">
+    <changeSet id="1" author="plan">
+        <createTable tableName="PLAN_LABS_TABLE_TEMPLATE">
+            <column name="ID" type="UUID">
+                <constraints nullable="false" primaryKey="true"
+                             primaryKeyName="PK_PLAN_LABS_TABLE_TEMPLATE"/>
+            </column>
+            <column name="CREATED_BY" type="VARCHAR(255)"/>
+            <column name="USER_ID" type="UUID">
+                <constraints nullable="false"/>
+            </column>
+            <column name="NAME" type="VARCHAR(255)">
+                <constraints nullable="false"/>
+            </column>
+        </createTable>
+    </changeSet>
+    <changeSet id="2" author="plan">
+        <createTable tableName="PLAN_LABS_TABLE_TEMPLATE_FIELD">
+            <column name="ID" type="UUID">
+                <constraints nullable="false" primaryKey="true"
+                             primaryKeyName="PK_PLAN_LABS_TABLE_TEMPLATE_FIELD"/>
+            </column>
+            <column name="TEMPLATE_ID" type="UUID">
+                <constraints nullable="false"/>
+            </column>
+            <column name="NAME" type="VARCHAR(255)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="ORDER_NUM" type="INT" defaultValueNumeric="0">
+                <constraints nullable="false"/>
+            </column>
+        </createTable>
+    </changeSet>
+    <changeSet id="3" author="plan">
+        <createIndex indexName="IDX_PLAN_TEMPLATE_USER" tableName="PLAN_LABS_TABLE_TEMPLATE">
+            <column name="USER_ID"/>
+        </createIndex>
+        <createIndex indexName="IDX_PLAN_TEMPLATE_FIELD_TEMPLATE"
+                     tableName="PLAN_LABS_TABLE_TEMPLATE_FIELD">
+            <column name="TEMPLATE_ID"/>
+        </createIndex>
+        <addForeignKeyConstraint baseTableName="PLAN_LABS_TABLE_TEMPLATE"
+                                 baseColumnNames="USER_ID"
+                                 constraintName="FK_PLAN_TEMPLATE_ON_USER"
+                                 referencedTableName="PLAN_USER"
+                                 referencedColumnNames="ID"/>
+        <addForeignKeyConstraint baseTableName="PLAN_LABS_TABLE_TEMPLATE_FIELD"
+                                 baseColumnNames="TEMPLATE_ID"
+                                 constraintName="FK_PLAN_TEMPLATE_FIELD_ON_TEMPLATE"
+                                 referencedTableName="PLAN_LABS_TABLE_TEMPLATE"
+                                 referencedColumnNames="ID"
+                                 onDelete="CASCADE"/>
+    </changeSet>
+</databaseChangeLog>

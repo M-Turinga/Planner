@@ -35,21 +35,7 @@
             <comboBox id="statusFilter" clearButtonVisible="true" placeholder="Status"/>
 
         </hbox>
-        <dataGrid id="taskSchedulesDataGrid"
-                  dataContainer="taskSchedulesDc"
-                  width="100%"
-                  minWidth="100px">
-            <actions>
-                <action id="removeFromSchedule" text="Remove from schedule" icon="vaadin:trash"/>
-            </actions>
-            <columns>
-                <column property="task"/>
-                <column key="descriptionColumn" header="Description"/>
-                <column property="task.deadline" header="Deadline"/>
-                <column key="statusColumn" property="task.status" header="Status"/>
-                <column property="task.category" header="Category"/>
-            </columns>
-        </dataGrid>
+        <vbox id="schedulesContainer" width="100%" spacing="true"/>
 
     </layout>
 </view>

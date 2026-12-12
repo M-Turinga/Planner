@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<view xmlns="http://jmix.io/schema/flowui/view"
+      title="msg://labsTableTemplateDetailView.title"
+      focusComponent="form">
+    <data>
+        <instance id="templateDc" class="com.company.planner.entity.LabsTable">
+            <fetchPlan extends="_base">
+                <property name="user" fetchPlan="_base"/>
+                <property name="fields" fetchPlan="_base"/>
+            </fetchPlan>
+            <loader id="templateDl"/>
+        </instance>
+    </data>
+    <facets>
+        <dataLoadCoordinator auto="true"/>
+    </facets>
+    <actions>
+        <action id="saveCloseAction" type="detail_saveClose"/>
+        <action id="closeAction" type="detail_close"/>
+    </actions>
+    <layout>
+        <formLayout id="form" dataContainer="templateDc">
+            <textField id="nameField" property="name"/>
+        </formLayout>
+        <h3 text="Fields"/>
+        <hbox>
+            <button id="addFieldButton" text="Add field"/>
+        </hbox>
+        <vbox id="fieldsContainer" width="100%" spacing="true"/>
+        <hbox>
+            <button id="saveButton" action="saveCloseAction"/>
+            <button id="cancelButton" action="closeAction"/>
+        </hbox>
+    </layout>
+</view>

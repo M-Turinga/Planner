@@ -1,1 +1,120 @@
-/* Define your styles here */
+/* Application-specific styles */
+.labs-table-card {
+    display: block;
+    width: 100%;
+    padding: var(--lumo-space-m);
+    border: 1px solid var(--lumo-contrast-10pct);
+    border-radius: var(--lumo-border-radius-l);
+    background: var(--lumo-base-color);
+    box-shadow: var(--lumo-box-shadow-s);
+}
+
+.planner-card {
+    display: block;
+    width: 100%;
+    padding: var(--lumo-space-m);
+    border: 1px solid var(--lumo-contrast-10pct);
+    border-radius: var(--lumo-border-radius-l);
+    background: var(--lumo-base-color);
+    box-shadow: var(--lumo-box-shadow-s);
+}
+
+.planner-card h3 {
+    margin: 0;
+}
+
+.category-cards {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--lumo-space-m);
+}
+
+.category-cards > .category-card {
+    width: auto;
+}
+
+.analytics-card {
+    width: 100%;
+}
+
+.analytics-chart-row {
+    min-width: 0;
+}
+
+.analytics-chart-row vaadin-progress-bar,
+.analytics-bar {
+    flex: 1;
+    min-width: 12em;
+}
+
+.analytics-bar {
+    height: 0.65em;
+    overflow: hidden;
+    border-radius: var(--lumo-border-radius-m);
+    background: var(--lumo-contrast-10pct);
+}
+
+.analytics-bar-fill {
+    height: 100%;
+    border-radius: inherit;
+}
+
+.analytics-stat-card {
+    flex: 1;
+}
+
+@media (max-width: 700px) {
+    .category-cards {
+        grid-template-columns: 1fr;
+    }
+}
+
+.card-description {
+    display: block;
+    margin: var(--lumo-space-s) 0;
+    white-space: pre-wrap;
+}
+
+.card-description-details {
+    margin: var(--lumo-space-s) 0;
+}
+
+.status-badge {
+    display: inline-block;
+    padding: 0.25em 0.65em;
+    border-radius: var(--lumo-border-radius-m);
+    font-weight: 600;
+}
+
+.status-completed {
+    color: #2e7d32;
+    background: #e8f5e9;
+}
+
+.status-in_progress {
+    color: #1565c0;
+    background: #e3f2fd;
+}
+
+.status-deadline_day {
+    color: #ef6c00;
+    background: #fff3e0;
+}
+
+.status-expired {
+    color: #c62828;
+    background: #ffebee;
+}
+
+.analytics-card,
+.analytics-stat-card {
+    padding: var(--lumo-space-m);
+    border: 1px solid var(--lumo-contrast-10pct);
+    border-radius: var(--lumo-border-radius-l);
+    background: var(--lumo-base-color);
+    box-shadow: var(--lumo-box-shadow-s);
+}
+
+.analytics-stat-card {
+    min-width: 12em;
+}

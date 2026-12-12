@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<view xmlns="http://jmix.io/schema/flowui/view"
+      title="msg://analyticsView.title">
+    <data>
+        <collection id="tasksDc" class="com.company.planner.entity.Task">
+            <fetchPlan extends="_base">
+                <property name="user" fetchPlan="_base"/>
+                <property name="category" fetchPlan="_base"/>
+            </fetchPlan>
+            <loader id="tasksDl">
+                <query><![CDATA[select e from plan_Task e]]></query>
+            </loader>
+        </collection>
+        <collection id="labsTablesDc" class="com.company.planner.entity.LabsTable">
+            <fetchPlan extends="_base">
+                <property name="user" fetchPlan="_base"/>
+                <property name="labWorks" fetchPlan="_base"/>
+                <property name="fields" fetchPlan="_base"/>
+            </fetchPlan>
+            <loader id="labsTablesDl">
+                <query><![CDATA[
+                    select e from plan_LabsTable e where e.template = false
+                ]]></query>
+            </loader>
+        </collection>
+    </data>
+    <facets>
+        <dataLoadCoordinator auto="true"/>
+    </facets>
+    <layout>
+        <vbox id="analyticsContainer" width="100%" spacing="true"/>
+    </layout>
+</view>

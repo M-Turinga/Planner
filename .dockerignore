@@ -1,0 +1,10 @@
+.git
+.gradle
+.idea
+.jmix
+build/*
+!build/libs/
+!build/libs/Planner-0.0.1-SNAPSHOT.jar
+node_modules
+out
+*.iml

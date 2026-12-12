@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+                      http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd"
+        objectQuotingStrategy="QUOTE_ONLY_RESERVED_WORDS">
+    <changeSet id="1" author="plan">
+        <preConditions onFail="MARK_RAN" onError="MARK_RAN">
+            <not>
+                <columnExists tableName="PLAN_LABS_TABLE" columnName="IS_TEMPLATE"/>
+            </not>
+        </preConditions>
+        <addColumn tableName="PLAN_LABS_TABLE">
+            <column name="IS_TEMPLATE" type="BOOLEAN" defaultValueBoolean="false">
+                <constraints nullable="false"/>
+            </column>
+        </addColumn>
+    </changeSet>
+
+    <changeSet id="2" author="plan">
+        <preConditions onFail="MARK_RAN" onError="MARK_RAN">
+            <tableExists tableName="PLAN_LABS_TABLE_TEMPLATE_FIELD"/>
+        </preConditions>
+        <dropTable tableName="PLAN_LABS_TABLE_TEMPLATE_FIELD" cascadeConstraints="true"/>
+    </changeSet>
+
+    <changeSet id="3" author="plan">
+        <preConditions onFail="MARK_RAN" onError="MARK_RAN">
+            <tableExists tableName="PLAN_LABS_TABLE_TEMPLATE"/>
+        </preConditions>
+        <dropTable tableName="PLAN_LABS_TABLE_TEMPLATE" cascadeConstraints="true"/>
+    </changeSet>
+</databaseChangeLog>

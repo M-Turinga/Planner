@@ -1,10 +1,11 @@
 package com.company.planner.security;
 
-import io.jmix.core.JmixSecurityFilterChainOrder;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.core.annotation.Order;
+import org.springframework.core.Ordered;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
+import org.springframework.security.config.Customizer;
 import org.springframework.security.web.SecurityFilterChain;
 
 /**
@@ -37,12 +38,17 @@ import org.springframework.security.web.SecurityFilterChain;
 public class PlannerSecurityConfiguration {
 
     @Bean
-    @Order(JmixSecurityFilterChainOrder.CUSTOM)
+    @Order(Ordered.HIGHEST_PRECEDENCE)
     SecurityFilterChain publicFilterChain(HttpSecurity http) throws Exception {
-        http.securityMatcher("/public/**")
-                .authorizeHttpRequests(authorize ->
-                        authorize.anyRequest().permitAll()
-                );
+        http.securityMatcher("/public/**", "/swagger-ui/**", "/swagger-ui.html",
+                        "/v3/api-docs/**", "/api/**")
+                .authorizeHttpRequests(authorize -> authorize
+                        .requestMatchers("/public/**", "/swagger-ui/**", "/swagger-ui.html",
+                                "/v3/api-docs/**").permitAll()
+                        .requestMatchers("/api/**").authenticated()
+                )
+                .csrf(csrf -> csrf.ignoringRequestMatchers("/api/**"))
+                .httpBasic(Customizer.withDefaults());
 
         return http.build();
     }
