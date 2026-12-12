@@ -1,91 +1,105 @@
 # Planner
 
-This is a web application based on the [Jmix](https://www.jmix.io) framework.
+Planner — веб-приложение на базе [Jmix](https://www.jmix.io) для планирования задач и лабораторных работ.
 
-Planner helps organize personal tasks and laboratory works in one place. It
-includes:
+## Возможности
 
-- card-based task, category, schedule, and laboratory-work screens;
-- daily planning with date navigation, filters, and task lookup;
-- task statuses, deadlines, completion tracking, and colored status indicators;
-- laboratory tables with dynamic checkbox fields and reusable templates;
-- analytics for the current user's tasks and laboratory works;
-- PostgreSQL support through Docker Compose and embedded HSQLDB for development.
+- карточки задач, категорий и лабораторных работ;
+- планирование задач по дням;
+- статусы, дедлайны и отслеживание выполнения;
+- лабораторные таблицы с динамическими полями и шаблонами;
+- аналитика задач и лабораторных работ текущего пользователя;
+- PostgreSQL через Docker Compose;
+- встроенная HSQLDB для локальной разработки;
+- REST API и документация Swagger.
 
-## Getting Started
+## Требования
 
-The newly created project requires Java 17 or 21 and uses the embedded HSQL database.
+- Java 21;
+- Docker Desktop — для запуска PostgreSQL и production-версии.
 
-Use the following resources to learn more about Jmix:
-* [Jmix Documentation](https://docs.jmix.io)
-* [Online Demo Applications](https://www.jmix.io/live-demo)
-* [Jmix AI Assistant](https://ai-assistant.jmix.io) (also available in the **Jmix AI** tool window of IntelliJ IDEA)
+## Локальный запуск
 
-## Development
+Для запуска приложения со встроенной HSQLDB выполните в корне проекта:
 
-- [Setup](https://docs.jmix.io/jmix/setup.html) your development environment.
-- [Open](https://docs.jmix.io/jmix/studio/project.html#opening-existing-project) the project in the IDE.
-- If you want to use AI agents to develop the application, check out the [Jmix AI Agent Guidelines](https://github.com/jmix-framework/jmix-agent-guidelines) repository.
-
-## Running
-
-To start the application, use the **Planner Jmix Application** run configuration in your IDE, or run the following command in the project root directory:
-
-```bash
-./gradlew bootRun
+```powershell
+.\gradlew.bat bootRun
 ```
 
-The application will be available at <http://localhost:8080>.
+Приложение будет доступно по адресу <http://localhost:8080>.
 
-The default user credentials are:
-* Login: `admin`
-* Password: `admin`
+Данные локальной базы хранятся в `.jmix/hsqldb`.
 
-The application keeps tasks and laboratory works separate. Laboratory tables
-can contain any number of checkbox fields, and templates can be applied when
-creating new tables. Analytics is available in separate `Tasks` and
-`Laboratory works` tabs and is calculated only for the current user.
+### Данные для входа
+
+- Логин: `admin`
+- Пароль: `admin`
+
+
+Обычный пользователь:
+- Логин: `admin`
+- Пароль: `admin`
+
 
 ## Docker
 
-The project includes a `Dockerfile` and a `docker-compose.yml` for running the
-application with PostgreSQL.
-
-First build the application JAR:
+Сначала соберите production JAR:
 
 ```powershell
 .\gradlew.bat bootJar -PvaadinProduction=true
 ```
 
-Then start the application and database:
+Затем запустите приложение и PostgreSQL:
 
-```bash
+```powershell
 docker compose up --build
 ```
 
-The application will be available at <http://localhost:8080>.
+Приложение будет доступно по адресу <http://localhost:8080>.
 
-The REST API documentation is available at:
+PostgreSQL хранится в Docker volume `planner-postgres-data`.
 
-- Swagger UI: <http://localhost:8080/swagger-ui.html>
-- OpenAPI JSON: <http://localhost:8080/v3/api-docs>
+Остановить контейнеры без удаления данных:
 
-The API is available under `/api/v1` and uses HTTP Basic authentication with
-the same Planner user credentials. It provides endpoints for tasks, categories,
-daily schedules, laboratory tables, and laboratory works.
+```powershell
+docker compose down
+```
 
-If port `8080` is already occupied, use another host port:
+Если порт `8080` занят, используйте другой порт:
 
 ```powershell
 $env:APP_PORT=8081
 docker compose up --build
 ```
 
-The application will then be available at <http://localhost:8081>.
+После этого приложение будет доступно по адресу <http://localhost:8081>.
 
-PostgreSQL data is stored in the `planner-postgres-data` Docker volume.
-To stop the containers without deleting data, use:
+## REST API и Swagger
 
-```bash
-docker compose down
-```
+Документация API:
+
+- Swagger UI: <http://localhost:8080/swagger-ui.html>
+- OpenAPI JSON: <http://localhost:8080/v3/api-docs>
+
+REST API доступен по адресу `/api/v1` и использует HTTP Basic Authentication с теми же данными пользователей, что и веб-приложение.
+
+Доступны операции с:
+
+- задачами;
+- категориями;
+- расписанием на день;
+- лабораторными таблицами;
+- лабораторными работами.
+
+К сожалению, Jmix использует свои методы, поэтому методы REST представлены такими, какими могли бы быть в теории на сайте.
+
+
+
+## Разработка
+
+Проект можно открыть в IntelliJ IDEA с установленной поддержкой Jmix.
+
+Полезные ссылки:
+
+- [Документация Jmix](https://docs.jmix.io)
+- [Примеры приложений Jmix](https://www.jmix.io/live-demo)
